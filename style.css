@@ -287,26 +287,51 @@ textarea {
 .profils-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
+  gap: 34px;
+  align-items: start;
 }
 
 .profil-card {
-  background: white;
-  border: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #fdfefe 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 28px;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.profil-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(56, 189, 248, 0.55) 18%,
+    rgba(3, 105, 161, 0.55) 50%,
+    rgba(56, 189, 248, 0.55) 82%,
+    rgba(56, 189, 248, 0) 100%
+  );
+  z-index: 2;
 }
 
 .profil-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.12);
+  border-color: rgba(56, 189, 248, 0.28);
+  box-shadow: 0 26px 54px rgba(15, 23, 42, 0.12);
 }
 
 .profil-avatar {
-  height: 360px;
+  position: relative;
+  height: 405px;
   overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.3), transparent 42%),
+    #dbeafe;
 }
 
 .profil-avatar img {
@@ -314,97 +339,125 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: 50% 5%;
-  transition: transform 0.5s ease;
+  transition: transform 0.75s ease;
 }
 
-.profil-photo-button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
+.profil-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(15, 23, 42, 0.06) 46%,
+    rgba(15, 23, 42, 0.22) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
-.profil-photo-button:hover .profil-avatar img {
+.profil-card:hover .profil-avatar img {
   transform: scale(1.05);
 }
 
+.profil-card:hover .profil-overlay {
+  opacity: 1;
+}
+
 .profil-body {
-  padding: 24px;
+  position: relative;
+  padding: 28px 26px 30px;
 }
 
 .profil-body h3 {
-  margin: 0 0 6px;
-  font-size: 1.45rem;
+  margin: 0 0 12px;
+  font-size: clamp(1.45rem, 2vw, 1.7rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 .profil-role {
-  margin: 0 0 16px;
-  color: var(--accent);
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 18px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eff6ff 0%, #e0f2fe 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: #075985;
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
-.profil-text {
-  margin: 0 0 16px;
-  color: var(--muted);
-  line-height: 1.75;
-}
-
-.profil-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.profil-contact {
   display: grid;
   gap: 10px;
+  margin: 0 0 20px;
 }
 
-.profil-list li {
+.profil-contact a {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #0f172a;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profil-contact a:hover {
+  transform: translateY(-1px);
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 12px 22px rgba(15, 23, 42, 0.07);
+}
+
+.profil-summary {
   position: relative;
-  padding-left: 20px;
-  line-height: 1.6;
+  padding: 20px 18px 18px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 26px rgba(15, 23, 42, 0.04);
 }
 
-.profil-list li::before {
+.profil-summary::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 10px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent-soft);
+  top: 20px;
+  bottom: 20px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0369a1 100%);
 }
 
-.profil-details {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease, margin-top 0.4s ease;
-  margin-top: 0;
-}
-
-.profil-card.is-open .profil-details {
-  max-height: 260px;
-  margin-top: 18px;
-}
-
-.profil-details p {
-  margin: 0;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: #eff6ff;
-  color: #1e3a8a;
-  line-height: 1.75;
-}
-
-.profil-more {
-  margin-top: 16px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--accent);
+.profil-summary-label {
+  margin: 0 0 14px;
+  padding-left: 16px;
+  font-size: 0.78rem;
   font-weight: 700;
-  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #0f766e;
+}
+
+.profil-summary p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.82;
+  text-wrap: pretty;
+}
+
+.profil-summary p + p {
+  margin-top: 14px;
 }
 
 /* SITUATIONS */
@@ -467,30 +520,61 @@ textarea {
 
 /* DEONTOLOGIE */
 
+#deontologie {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(251, 191, 36, 0.12), transparent 28%),
+    linear-gradient(180deg, #fffdf8 0%, #ffffff 52%, #f8fbff 100%);
+}
+
+#deontologie .section-label {
+  color: #b45309;
+}
+
 .deontologie-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .deonto-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 28px 24px;
-  box-shadow: var(--shadow);
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #ffffff 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 24px;
+  padding: 30px 24px 26px;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.deonto-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 24px;
+  width: 46px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.deonto-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.22);
+  box-shadow: 0 24px 46px rgba(15, 23, 42, 0.1);
 }
 
 .deonto-icon {
   width: 52px;
   height: 52px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  margin: 10px 0 18px;
+  border-radius: 16px;
   display: grid;
   place-items: center;
-  background: #e0f2fe;
-  color: var(--accent);
+  background: linear-gradient(180deg, #fff7e6 0%, #fef3c7 100%);
+  color: #b45309;
   font-size: 1.3rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .deonto-card h3 {
@@ -505,22 +589,54 @@ textarea {
 
 /* PREPARATION */
 
-.preparation-box {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 32px;
-  box-shadow: var(--shadow);
+#preparation {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at right top, rgba(56, 189, 248, 0.14), transparent 30%),
+    linear-gradient(180deg, #f6fbff 0%, #eef7ff 100%);
 }
 
-.preparation-box p {
+#preparation .section-label {
+  color: #0f766e;
+}
+
+.preparation-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, #ffffff 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 28px;
+  padding: 34px;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.07);
+}
+
+.preparation-copy p {
   margin: 0 0 18px;
   color: var(--muted);
   line-height: 1.75;
 }
 
+.preparation-panel {
+  align-self: start;
+  padding: 22px 20px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #f8fbff 0%, #f0f8ff 100%);
+  border: 1px solid #dbeafe;
+}
+
+.preparation-panel-label {
+  margin: 0 0 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #0369a1;
+}
+
 .preparation-list {
-  margin: 0 0 22px;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
@@ -528,49 +644,83 @@ textarea {
 }
 
 .preparation-list li {
-  padding: 14px 16px;
+  position: relative;
+  padding: 14px 16px 14px 44px;
   border-radius: 16px;
-  background: #f8fbff;
-  border: 1px solid #dbeafe;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.preparation-list li::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.12);
 }
 
 .preparation-note {
-  margin-top: 8px;
-  padding: 16px 18px;
-  background: #eff6ff;
+  margin-top: 10px;
+  padding: 18px 18px 18px 20px;
+  background: linear-gradient(180deg, #eff6ff 0%, #e8f3ff 100%);
   border-left: 4px solid var(--accent-soft);
-  border-radius: 12px;
+  border-radius: 16px;
   color: #1e3a8a;
 }
 
 /* CONTACT */
 
+#contact {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at left center, rgba(14, 165, 233, 0.16), transparent 24%),
+    linear-gradient(180deg, #ebf8ff 0%, #dff2ff 100%);
+}
+
+#contact .section-label {
+  color: #075985;
+}
+
 .contact-shell {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 24px;
+  gap: 28px;
   align-items: start;
 }
 
 .contact-card,
 .contact-form {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--shadow);
+  border-radius: 26px;
+  box-shadow: 0 22px 46px rgba(15, 23, 42, 0.08);
 }
 
 .contact-card {
+  padding: 32px 30px;
+  background: linear-gradient(180deg, #0b4a6f 0%, #0c638a 100%);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-form {
   padding: 30px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(10px);
 }
 
 .contact-card h3 {
   margin: 0 0 14px;
+  font-size: 1.45rem;
 }
 
 .contact-card p {
   margin: 0 0 22px;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.86);
   line-height: 1.75;
 }
 
@@ -584,23 +734,23 @@ textarea {
 
 .contact-points li {
   position: relative;
-  padding-left: 22px;
+  padding: 14px 16px 14px 46px;
+  border-radius: 16px;
   line-height: 1.6;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .contact-points li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 10px;
-  width: 9px;
-  height: 9px;
+  left: 18px;
+  top: 17px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: var(--accent-soft);
-}
-
-.contact-form {
-  padding: 30px;
+  background: #67e8f9;
+  box-shadow: 0 0 0 5px rgba(103, 232, 249, 0.16);
 }
 
 .contact-grid {
@@ -622,10 +772,10 @@ textarea {
 .form-field input,
 .form-field textarea {
   width: 100%;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d2dbe8;
   border-radius: 16px;
   padding: 14px 16px;
-  background: white;
+  background: #fbfdff;
   color: var(--text);
 }
 
@@ -661,6 +811,13 @@ textarea {
   color: white;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 14px 28px rgba(3, 105, 161, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px rgba(3, 105, 161, 0.28);
 }
 
 .contact-note {
@@ -671,12 +828,104 @@ textarea {
   line-height: 1.6;
 }
 
+.contact-legal {
+  margin: 20px 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.contact-legal a {
+  color: #075985;
+  text-decoration: underline;
+  text-decoration-color: rgba(7, 89, 133, 0.35);
+  text-underline-offset: 3px;
+}
+
+/* LEGAL */
+
+.legal-hero {
+  min-height: 34vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(7, 22, 53, 0.72) 0%, rgba(11, 29, 69, 0.82) 100%),
+    linear-gradient(135deg, #0b1d45 0%, #0c4a6e 100%);
+}
+
+.legal-hero-content {
+  color: white;
+  padding-top: 118px;
+  padding-bottom: 42px;
+}
+
+.section-legal {
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.legal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.legal-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, #ffffff 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 26px;
+  padding: 30px 28px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+}
+
+.legal-kicker {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.legal-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.legal-card h3:not(:first-of-type) {
+  margin-top: 24px;
+}
+
+.legal-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.legal-card p + p {
+  margin-top: 12px;
+}
+
+.legal-card a {
+  color: #075985;
+  text-decoration: underline;
+  text-decoration-color: rgba(7, 89, 133, 0.28);
+  text-underline-offset: 3px;
+}
+
+.legal-placeholder {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
 /* FOOTER */
 
 .site-footer {
   background: linear-gradient(180deg, #071635 0%, #0b1d45 100%);
   color: rgba(255, 255, 255, 0.88);
-  margin-top: 60px;
 }
 
 .footer-grid {
@@ -728,6 +977,19 @@ textarea {
   color: rgba(255, 255, 255, 0.82);
 }
 
+.footer-contact a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.38);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-contact a:hover {
+  color: #f8fafc;
+  text-decoration-color: rgba(255, 255, 255, 0.8);
+}
+
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 22px 0;
@@ -758,6 +1020,8 @@ textarea {
   .cards-grid,
   .deontologie-grid,
   .contact-shell,
+  .legal-grid,
+  .preparation-box,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -765,9 +1029,42 @@ textarea {
   .form-field--full {
     grid-column: auto;
   }
+
+  .preparation-panel {
+    order: -1;
+  }
+
+  .header-bar-wide {
+    padding: 0 28px;
+  }
+
+  .legal-hero {
+    min-height: 30vh;
+  }
+
+  .legal-hero-content {
+    padding-top: 108px;
+    padding-bottom: 34px;
+  }
+
+  .legal-grid {
+    gap: 22px;
+  }
+
+  .legal-card {
+    padding: 26px 24px;
+  }
 }
 
 @media (max-width: 720px) {
+  .header-bar-wide {
+    padding: 0 20px;
+  }
+
+  .brand img {
+    height: 158px;
+  }
+
   .nav-toggle {
     display: inline-flex;
     align-items: center;
@@ -796,6 +1093,27 @@ textarea {
   .site-nav a {
     color: var(--text);
     text-align: center;
+  }
+
+  .legal-hero {
+    min-height: auto;
+  }
+
+  .legal-hero-content {
+    padding-top: 102px;
+    padding-bottom: 30px;
+  }
+
+  .legal-hero .hero-text {
+    margin-top: 18px;
+    max-width: 100%;
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .legal-card {
+    padding: 24px 20px;
+    border-radius: 22px;
   }
 }
 
@@ -827,7 +1145,17 @@ textarea {
   }
 
   .profil-avatar {
-    height: 320px;
+    height: 340px;
+  }
+
+  .profil-overlay {
+    opacity: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.03) 0%,
+      rgba(15, 23, 42, 0.08) 48%,
+      rgba(15, 23, 42, 0.18) 100%
+    );
   }
 
   .profil-body,
@@ -839,9 +1167,58 @@ textarea {
     padding: 22px;
   }
 
+  .profil-summary {
+    padding: 18px 16px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .preparation-panel {
+    padding: 18px 16px 16px;
+  }
+
   .contact-actions {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .legal-page .header-bar {
+    min-height: 104px;
+  }
+
+  .legal-page .brand img {
+    height: 132px;
+  }
+
+  .legal-hero-content {
+    padding-top: 92px;
+    padding-bottom: 24px;
+  }
+
+  .legal-grid {
+    gap: 18px;
+  }
+
+  .legal-kicker {
+    margin-bottom: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .legal-card {
+    padding: 22px 18px;
+  }
+
+  .legal-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .legal-card p {
+    line-height: 1.68;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-placeholder {
+    padding: 12px 14px;
+    border-radius: 14px;
   }
 }
 

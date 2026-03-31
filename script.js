@@ -16,32 +16,3 @@ navLinks.forEach((link) => {
     navToggle.setAttribute("aria-expanded", "false");
   });
 });
-
-const profilCards = document.querySelectorAll(".profil-card");
-
-profilCards.forEach((card) => {
-  const photoButton = card.querySelector(".profil-photo-button");
-  const moreButton = card.querySelector(".profil-more");
-
-  const toggleCard = () => {
-    const isOpen = card.classList.contains("is-open");
-
-    if (isOpen) {
-      card.classList.remove("is-open");
-      if (photoButton) photoButton.setAttribute("aria-expanded", "false");
-      if (moreButton) moreButton.textContent = "Lire plus";
-    } else {
-      card.classList.add("is-open");
-      if (photoButton) photoButton.setAttribute("aria-expanded", "true");
-      if (moreButton) moreButton.textContent = "Lire moins";
-    }
-  };
-
-  if (photoButton) {
-    photoButton.addEventListener("click", toggleCard);
-  }
-
-  if (moreButton) {
-    moreButton.addEventListener("click", toggleCard);
-  }
-});
